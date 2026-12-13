@@ -284,14 +284,46 @@
     els.lbMedia.replaceChildren();
 
     if (media.type === 'video') {
+      const wrap = document.createElement('div');
+      wrap.className = 'lb__video';
+
+      const cover = new Image();
+      cover.className = 'lb__video-cover';
+      cover.src = mediaUrl(media.thumb);
+      cover.alt = altText(post);
+      cover.referrerPolicy = 'no-referrer';
+
       const video = document.createElement('video');
       video.controls = true;
       video.playsInline = true;
       video.preload = 'metadata';
       video.referrerPolicy = 'no-referrer';
-      video.poster = mediaUrl(media.thumb);
+      if (media.w && media.h) {
+        // 用真实视频比例定尺寸；3:4 封面只做叠层，不用 poster 属性（会被它撑成 480 宽）。
+        video.width = media.w;
+        video.height = media.h;
+        video.style.aspectRatio = `${media.w} / ${media.h}`;
+        if (window.matchMedia('(min-width: 901px)').matches) {
+          // 元数据到达前 video 的固有尺寸是 0，先按可用空间算好尺寸，避免弹层闪一下。
+          const availW = Math.min(1180, window.innerWidth * 0.94) - 340;
+          const availH = window.innerHeight * 0.88;
+          const scale = Math.min(availW / media.w, availH / media.h, 1);
+          video.style.width = `${Math.round(media.w * scale)}px`;
+          video.style.height = `${Math.round(media.h * scale)}px`;
+        }
+      }
       video.src = src;
-      els.lbMedia.appendChild(video);
+
+      const play = document.createElement('button');
+      play.type = 'button';
+      play.className = 'lb__video-play';
+      play.setAttribute('aria-label', '播放视频');
+      play.addEventListener('click', () => { video.play(); });
+      video.addEventListener('playing', () => wrap.classList.add('is-playing'), { once: true });
+      video.addEventListener('error', () => wrap.classList.add('is-broken'));
+
+      wrap.append(cover, video, play);
+      els.lbMedia.appendChild(wrap);
     } else {
       const img = imgEl(src, altText(post));
       img.loading = 'eager';
