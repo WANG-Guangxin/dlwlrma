@@ -199,27 +199,6 @@ button { font: inherit; color: inherit; }
   font-size: 14px;
   font-weight: 400;
 }
-.notice {
-  margin: 12px 0 0;
-  padding: 10px 12px;
-  max-width: 560px;
-  background: var(--soft);
-  border-radius: 10px;
-  color: var(--muted);
-  font-size: 12.5px;
-  line-height: 1.55;
-  display: flex;
-  gap: 8px;
-  align-items: flex-start;
-}
-.notice__dot {
-  flex: none;
-  width: 7px;
-  height: 7px;
-  margin-top: 5px;
-  border-radius: 50%;
-  background: #f5a623;
-}
 .actions { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
 .btn {
   display: inline-flex;
@@ -650,7 +629,6 @@ button { font: inherit; color: inherit; }
   .stats strong { font-size: 15px; }
   .stats span { font-size: 12.5px; }
   .bio { margin-top: 3px; font-size: 13px; }
-  .notice { margin-top: 10px; font-size: 12px; padding: 8px 10px; }
   .actions { margin-top: 14px; }
   .tabs { gap: 36px; margin-top: 20px; }
   .tab { height: 48px; }
